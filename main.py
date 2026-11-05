@@ -3,9 +3,9 @@ from player import *
 
 pygame.init()
 clock = pygame.time.Clock()
-screen = pygame.display.set_mode((1000, 1000))
+screen = pygame.display.set_mode((1250, 700))
 
-player = Player((100, 500))
+player = Player((0, 350))
 all_sprites = pygame.sprite.Group()
 all_sprites.add(player)
 

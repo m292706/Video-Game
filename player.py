@@ -3,7 +3,9 @@ import pygame
 class Player(pygame.sprite.Sprite):
     def __init__(self, position):
         super().__init__()
-        self.image = pygame.image.load('full.png').convert_alpha()
+        
+        orig_image = pygame.image.load('full.png').convert_alpha()
+        self.image = pygame.transform.scale(orig_image, (59, 83))
         self.rect = self.image.get_rect(center=position)
         
         self.x = self.rect.centerx
