@@ -5,11 +5,26 @@ from screens import Level
 
 pygame.init()
 screen = pygame.display.set_mode((1250, 700))
+clock = pygame.time.Clock()
 center_x = 625
 high_score = 0
 
+menu_rect = menu_title.get_rect(center=(center_x, 140))
+inst_btn_rect = inst_btn.get_rect(center=(center_x, 250))
+levels_rect = levels_text.get_rect(center=(center_x, 330))
+start_rect = start_btn.get_rect(center=(center_x, 540))
+quit_rect = quit_btn.get_rect(center=(1100, 50))
+
+inst_title_rect = inst_title.get_rect(center=(center_x, 140))
+inst_1_rect = inst_1.get_rect(center=(center_x, 260))
+inst_2_rect = inst_2.get_rect(center=(center_x, 320))
+inst_3_rect = inst_3.get_rect(center=(center_x, 380))
+back_rect = back_btn.get_rect(center=(center_x, 540))
+
 while True:
     score_surf = smallfont.render("High Score: " + str(high_score), True, (0, 0, 0))
+    score_rect = score_surf.get_rect(center=(center_x, 410))
+    
     menu_running = True
     while menu_running:
         for event in pygame.event.get():
@@ -35,25 +50,21 @@ while True:
                                 inst_running = False
                                 
                         screen.fill((245, 245, 235))
-                        screen.blit(inst_title, inst_title.get_rect(center=(center_x, 140)))
-                        screen.blit(inst_1, inst_1.get_rect(center=(center_x, 260)))
-                        screen.blit(inst_2, inst_2.get_rect(center=(center_x, 320)))
-                        screen.blit(inst_3, inst_3.get_rect(center=(center_x, 380)))
-                        screen.blit(back_btn, back_btn.get_rect(center=(center_x, 540)))
+                        screen.blit(inst_title, inst_title_rect)
+                        screen.blit(inst_1, inst_1_rect)
+                        screen.blit(inst_2, inst_2_rect)
+                        screen.blit(inst_3, inst_3_rect)
+                        screen.blit(back_btn, back_rect)
                         pygame.display.flip()
                         clock.tick(60)
-        
-        keys = pygame.key.get_pressed()
-        if keys[pygame.K_SPACE]:
-            menu_running = False
 
         screen.fill((245, 245, 235))
-        screen.blit(menu_title, menu_title.get_rect(center=(center_x, 140)))
-        screen.blit(inst_btn, inst_btn.get_rect(center=(center_x, 250)))
-        screen.blit(levels_text, levels_text.get_rect(center=(center_x, 330)))
-        screen.blit(score_surf, score_surf.get_rect(center=(center_x, 410)))
-        screen.blit(start_btn, start_btn.get_rect(center=(center_x, 540)))
-        screen.blit(quit_btn, quit_btn.get_rect(center=(1100, 50)))
+        screen.blit(menu_title, menu_rect)
+        screen.blit(inst_btn, inst_btn_rect)
+        screen.blit(levels_text, levels_rect)
+        screen.blit(score_surf, score_rect)
+        screen.blit(start_btn, start_rect)
+        screen.blit(quit_btn, quit_rect)
         pygame.display.flip()
         clock.tick(60)
 
@@ -77,6 +88,16 @@ while True:
     if total_kills > high_score:
         high_score = total_kills
 
+    if won_game:
+        end_title = win_text
+    else:
+        end_title = gameover_text
+    stats_surf = smallfont.render("Total Kills: " + str(total_kills), True, (0, 0, 0))
+    
+    end_title_rect = end_title.get_rect(center=(center_x, 260))
+    stats_rect = stats_surf.get_rect(center=(center_x, 350))
+    main_rect = main_btn.get_rect(center=(center_x, 460))
+
     end_running = True
     while end_running:
         for event in pygame.event.get():
@@ -87,13 +108,8 @@ while True:
                 end_running = False
                 
         screen.fill((245, 245, 235))
-        if won_game:
-            end_title = win_text
-        else:
-            end_title = gameover_text
-        stats_surf = smallfont.render("Total Kills: " + str(total_kills), True, (0, 0, 0))
-        
-        screen.blit(end_title, end_title.get_rect(center=(center_x, 260)))
-        screen.blit(stats_surf, stats_surf.get_rect(center=(center_x, 350)))
-        screen.blit(main_btn, main_btn.get_rect(center=(center_x, 460)))
+        screen.blit(end_title, end_title_rect)
+        screen.blit(stats_surf, stats_rect)
+        screen.blit(main_btn, main_rect)
         pygame.display.flip()
+        clock.tick(60)

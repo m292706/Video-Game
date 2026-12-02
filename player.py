@@ -4,7 +4,6 @@ import math
 class Player(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
-        
         self.img_full = pygame.transform.scale(pygame.image.load('full.png'), (59, 83))
         self.img_half = pygame.transform.scale(pygame.image.load('half.png'), (59, 83))
         self.img_dead = pygame.transform.scale(pygame.image.load('dead.png'), (59, 83))
@@ -14,25 +13,35 @@ class Player(pygame.sprite.Sprite):
         self.rect.center = (x, y)
         self.speed = 5
         self.health = 3
-        
+
+    def take_damage(self):
+        self.health -= 1
+        if self.health == 2:
+            self.image = self.img_half
+            self.speed = 3
+        elif self.health == 1:
+            self.image = self.img_dead
+            self.speed = 2
+
     def update(self, walls):
         keys = pygame.key.get_pressed()
         old_x = self.rect.x
         old_y = self.rect.y
         
         if keys[pygame.K_LEFT]:
-            self.x -= self.speed
+            self.rect.x -= self.speed
         if keys[pygame.K_RIGHT]:
-            self.x += self.speed
+            self.rect.x += self.speed
         if keys[pygame.K_UP]:
-            self.y -= self.speed
+            self.rect.y -= self.speed
         if keys[pygame.K_DOWN]:
-            self.y += self.speed
-            
+            self.rect.y += self.speed
+
         for wall in walls:
             if self.rect.colliderect(wall.rect):
                 self.rect.x = old_x
                 self.rect.y = old_y
+
         if self.rect.left < 0:
             self.rect.left = 0
         if self.rect.right > 1250:
@@ -41,12 +50,10 @@ class Player(pygame.sprite.Sprite):
             self.rect.top = 0
         if self.rect.bottom > 700:
             self.rect.bottom = 700
-            
+
     def draw(self, screen):
         screen.blit(self.image, self.rect)
-            
-        self.rect.centerx = int(self.x)
-        self.rect.centery = int(self.y)
+
 
 class Projectile(pygame.sprite.Sprite):
     def __init__(self, x, y, target_x, target_y, image_file, speed):

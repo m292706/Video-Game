@@ -20,7 +20,7 @@ class Level:
         self.start_time = pygame.time.get_ticks()
 
         for i in range(5 + level_num * 2):
-            wx = random.randint(150, 1000)
+            wx = random.randint(180, 1000)
             wy = random.randint(50, 550)
             if random.randint(0, 1) == 0:
                 self.walls.append(Wall(wx, wy, 180, 25))
