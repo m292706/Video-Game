@@ -6,8 +6,8 @@ Description: Make your way through 3 levels of this game to avoid all the bacter
 Instructions:
 
     - use the arrow keys to move throughout each level
-    - can shoot back at the viruses to eliminate them
-    - the more you are shot, the lower your health value and the slower your speed
+    - can shoot back at the viruses to eliminate them - SPACE (2 hits)
+    - the more you are shot, the lower your health (3 lives)
     - HAVE FUN!
     
 Achievement Claims:
