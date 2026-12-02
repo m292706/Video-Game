@@ -13,7 +13,7 @@ quit_btn = smallfont.render('Press q to Quit', True, (0, 0, 0))
 levels_text = smallfont.render('levels: [1] [2] [3]', True, (0, 0, 0))
 
 inst_title = myfont.render('Instructions', True, (0, 0, 0))
-inst_1 = smallfont.render("Move with Arrow Keys, Aim with Mouse")
+inst_1 = smallfont.render("Move with Arrow Keys, Aim with Mouse", True, (0, 0, 0))
 inst_2 = smallfont.render("Avoid Maze Walls & Fireballs", True, (0, 0, 0))
 inst_3 = smallfont.render("Pass 3 levels to evolve", True, (0, 0, 0))
 back_btn = smallfont.render('Press B to go BACK', True, (0, 0, 0))

@@ -1,14 +1,13 @@
 import pygame
 import random
 from player import Player, Projectile
-from enemies import Wall, Enemy
+from viruses import Wall, Enemy
 from fonts import *
 
 class Level:
-    def __init__(self, screen, level_num, sounds):
+    def __init__(self, screen, level_num):
         self.screen = screen
         self.level_num = level_num
-        self.sounds = sounds
         self.clock = pygame.time.Clock()
         
         self.player = Player(60, 350)
@@ -66,7 +65,6 @@ class Level:
                             self.ice_list.remove(ice)
                 for enemy in self.enemies[:]:
                     if ice.rect.colliderect(enemy.rect):
-                        self.sounds.play_hit()
                         enemy.hp -= 1
                         if ice in self.ice_list:
                             self.ice_list.remove(ice)
@@ -84,7 +82,6 @@ class Level:
                         if fire in self.fire_list:
                             self.fire_list.remove(fire)
                 if fire.rect.colliderect(self.player.rect):
-                    self.sounds.play_hit()
                     self.player.take_damage()
                     if fire in self.fire_list:
                         self.fire_list.remove(fire)

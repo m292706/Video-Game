@@ -42,13 +42,13 @@ class Player(pygame.sprite.Sprite):
         if self.rect.bottom > 700:
             self.rect.bottom = 700
             
-        def draw(self, screen):
+    def draw(self, screen):
         screen.blit(self.image, self.rect)
             
         self.rect.centerx = int(self.x)
         self.rect.centery = int(self.y)
 
-    class Projectile(pygame.sprite.Sprite):
+class Projectile(pygame.sprite.Sprite):
     def __init__(self, x, y, target_x, target_y, image_file, speed):
         super().__init__()
         orig = pygame.image.load(image_file)
