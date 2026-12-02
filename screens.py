@@ -18,9 +18,15 @@ class Level:
         
         self.kills = 0
         self.start_time = pygame.time.get_ticks()
+        self.last_sec = -1
+        self.last_kills = -1
+
+        self.lvl_text = hudfont.render("Level: " + str(self.level_num), True, (255, 255, 255))
+        self.time_text = hudfont.render("Time: 0", True, (255, 255, 255))
+        self.kill_text = hudfont.render("Kills: 0", True, (255, 255, 255))
 
         for i in range(5 + level_num * 2):
-            wx = random.randint(180, 1000)
+            wx = random.randint(150, 1000)
             wy = random.randint(50, 550)
             if random.randint(0, 1) == 0:
                 self.walls.append(Wall(wx, wy, 180, 25))
@@ -41,12 +47,12 @@ class Level:
                     return "QUIT", 0
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     mx, my = pygame.mouse.get_pos()
-                    ice = Projectile(self.player.rect.centerx, self.player.rect.centery, mx, my, 'ice.png', 10)
+                    ice = Projectile(self.player.rect.centerx, self.player.rect.centery, mx, my, True, 10)
                     self.ice_list.append(ice)
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_SPACE:
                         mx, my = pygame.mouse.get_pos()
-                        ice = Projectile(self.player.rect.centerx, self.player.rect.centery, mx, my, 'ice.png', 10)
+                        ice = Projectile(self.player.rect.centerx, self.player.rect.centery, mx, my, True, 10)
                         self.ice_list.append(ice)
 
             self.player.update(self.walls)
@@ -87,6 +93,12 @@ class Level:
                         self.fire_list.remove(fire)
 
             seconds = (pygame.time.get_ticks() - self.start_time) // 1000
+            if seconds != self.last_sec:
+                self.last_sec = seconds
+                self.time_text = hudfont.render("Time: " + str(seconds), True, (255, 255, 255))
+            if self.kills != self.last_kills:
+                self.last_kills = self.kills
+                self.kill_text = hudfont.render("Kills: " + str(self.kills), True, (255, 255, 255))
 
             if self.player.health <= 0:
                 return "GAMEOVER", self.kills
@@ -104,14 +116,10 @@ class Level:
                 ice.draw(self.screen)
             for fire in self.fire_list:
                 fire.draw(self.screen)
-
-            lvl_text = hudfont.render("Level: " + str(self.level_num), True, (255, 255, 255))
-            time_text = hudfont.render("Time: " + str(seconds), True, (255, 255, 255))
-            kill_text = hudfont.render("Kills: " + str(self.kills), True, (255, 255, 255))
             
-            self.screen.blit(lvl_text, (20, 15))
-            self.screen.blit(time_text, (580, 15))
-            self.screen.blit(kill_text, (1100, 15))
+            self.screen.blit(self.lvl_text, (20, 15))
+            self.screen.blit(self.time_text, (580, 15))
+            self.screen.blit(self.kill_text, (1100, 15))
 
             pygame.display.flip()
             self.clock.tick(60)

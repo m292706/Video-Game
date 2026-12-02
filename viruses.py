@@ -1,6 +1,9 @@
 import pygame
 from player import Projectile
 
+IMG_LOOKING = pygame.transform.scale(pygame.image.load('looking.png'), (50, 75))
+IMG_ANGRY = pygame.transform.scale(pygame.image.load('angry.png'), (50, 75))
+
 class Wall(pygame.sprite.Sprite):
     def __init__(self, x, y, width, height):
         super().__init__()
@@ -13,10 +16,7 @@ class Wall(pygame.sprite.Sprite):
 class Enemy(pygame.sprite.Sprite):
     def __init__(self, x, y, fire_rate):
         super().__init__()
-        self.img_looking = pygame.transform.scale(pygame.image.load('looking.png'), (50, 75))
-        self.img_angry = pygame.transform.scale(pygame.image.load('angry.png'), (50, 75))
-        
-        self.image = self.img_looking
+        self.image = IMG_LOOKING
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
         self.hp = 2
@@ -27,7 +27,7 @@ class Enemy(pygame.sprite.Sprite):
     def update(self, player, enemy_bullets):
         if not self.is_angry and player.rect.x > self.rect.x:
             self.is_angry = True
-            self.image = self.img_angry
+            self.image = IMG_ANGRY
 
         self.timer += 1
         if self.is_angry:
@@ -35,11 +35,11 @@ class Enemy(pygame.sprite.Sprite):
             speed = 7
         else:
             rate = self.fire_rate
-            speed = 5
+            speed = 2
 
         if self.timer >= rate:
             self.timer = 0
-            bullet = Projectile(self.rect.centerx, self.rect.centery, player.rect.centerx, player.rect.centery, 'fire.png', speed)
+            bullet = Projectile(self.rect.centerx, self.rect.centery, player.rect.centerx, player.rect.centery, False, speed)
             enemy_bullets.append(bullet)
 
     def draw(self, screen):

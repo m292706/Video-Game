@@ -1,14 +1,16 @@
 import pygame
 import math
 
+IMG_FULL = pygame.transform.scale(pygame.image.load('full.png'), (59, 83))
+IMG_HALF = pygame.transform.scale(pygame.image.load('half.png'), (59, 83))
+IMG_DEAD = pygame.transform.scale(pygame.image.load('dead.png'), (59, 83))
+IMG_ICE = pygame.transform.scale(pygame.image.load('ice.png'), (24, 24))
+IMG_FIRE = pygame.transform.scale(pygame.image.load('fire.png'), (24, 24))
+
 class Player(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
-        self.img_full = pygame.transform.scale(pygame.image.load('full.png'), (59, 83))
-        self.img_half = pygame.transform.scale(pygame.image.load('half.png'), (59, 83))
-        self.img_dead = pygame.transform.scale(pygame.image.load('dead.png'), (59, 83))
-        
-        self.image = self.img_full
+        self.image = IMG_FULL
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
         self.speed = 5
@@ -17,10 +19,10 @@ class Player(pygame.sprite.Sprite):
     def take_damage(self):
         self.health -= 1
         if self.health == 2:
-            self.image = self.img_half
+            self.image = IMG_HALF
             self.speed = 3
         elif self.health == 1:
-            self.image = self.img_dead
+            self.image = IMG_DEAD
             self.speed = 2
 
     def update(self, walls):
@@ -56,10 +58,13 @@ class Player(pygame.sprite.Sprite):
 
 
 class Projectile(pygame.sprite.Sprite):
-    def __init__(self, x, y, target_x, target_y, image_file, speed):
+    def __init__(self, x, y, target_x, target_y, is_ice, speed):
         super().__init__()
-        orig = pygame.image.load(image_file)
-        self.image = pygame.transform.scale(orig, (24, 24))
+        if is_ice:
+            self.image = IMG_ICE
+        else:
+            self.image = IMG_FIRE
+            
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
         
